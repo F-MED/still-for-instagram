@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Still • Instagram controls</title>
+<link rel="stylesheet" href="style.css"><script src="core.js" defer></script><script src="panel.js" defer></script></head>
+<body>
+<main>
+<header><div class="brand"><img src="128.png" width="35" height="35" alt="">Still</div>
+<button class="open" id="open">Open Instagram <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button></header>
+<nav><button id="today" aria-pressed="true">Today</button><button id="people" aria-pressed="false">Interactions</button></nav>
+<section id="daily">
+<div class="scene">
+<div class="eyebrow">TIME ON INSTAGRAM</div><div id="spent">0<small>m</small></div>
+<div class="stats"><div><b id="watch">0m</b> Reels time</div><div><b id="plays">0</b> Reels played</div></div>
+</div>
+<div class="caption"><h2>Daily controls</h2><span>Reset at midnight</span></div>
+<div id="controls" class="card"></div>
+<div class="foot" id="scope"></div>
+</section>
+<section id="insights" hidden>
+<div id="tracking" class="card"></div>
+<p class="note">When enabled, Still groups names and actions it recognizes while you view Instagram notifications. Private profile visits are unavailable.</p>
+<button class="secondary" id="notices">Open notifications ↗</button>
+<div class="caption"><h2>People</h2><select aria-label="Filter by interaction" id="filter"><option value="">All actions</option></select></div>
+<div class="card" id="list"></div>
+<div class="caption"><span>Saved on this device</span><button id="erase">Clear history</button></div>
+</section>
+<p id="status" role="status"></p>
+</main>
+</body></html>

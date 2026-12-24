@@ -1,0 +1,64 @@
+:root{font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#173d39;background:#f7f7f1;--green:#11695c;--muted:#596e69}
+*{box-sizing:border-box}
+body,h2,p{margin:0}
+body.popup{width:398px}
+body.popup main{padding:16px 18px 10px}
+body.popup nav{margin:8px 0 12px}
+body.popup .row{min-height:60px;padding:11px 0}
+body.popup .caption{margin:14px 1px 9px}
+body.popup .foot{margin:10px 0 0}
+main{max-width:540px;margin:auto;padding:clamp(15px,5vw,26px)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer;border:0;padding:0;background:none}
+button{font-weight:600;transition:background .15s}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e59c50;outline-offset:2px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.brand,.open,nav,.caption,.stats,.row,.field,.pill,.person{display:flex;align-items:center}
+header,.caption,.row,.person{justify-content:space-between}
+.brand{gap:8px;font-size:27px;line-height:1;font-weight:730;letter-spacing:-1.3px}
+.open{gap:8px;background:#144d47;color:white;font-size:13px;letter-spacing:-.15px;border-radius:24px;padding:11px 16px}
+.open:hover{background:#11695c}
+.open svg{width:16px;height:16px;stroke-width:2.2}
+nav{gap:22px;border-bottom:1px solid #d7e0d7;margin:12px 0 16px}
+nav button{color:var(--muted);font-size:14px;padding:9px 2px 10px;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+nav [aria-pressed=true]{color:var(--green);border-color:var(--green)}
+.scene{overflow:hidden;border-radius:21px;background:#123e3e url(coast.svg) center/cover;color:#fffdf4;padding:20px 20px 15px;position:relative}
+.eyebrow{letter-spacing:1.65px;font-size:10px;font-weight:650;color:#d6ebe1}
+#spent{font-weight:550;font-size:48px;line-height:1.12;letter-spacing:-2px;margin:3px 0 15px;font-variant-numeric:tabular-nums}
+#spent small{font-size:25px;font-weight:450;letter-spacing:-1px}
+.stats{gap:14px;font-size:12px;color:#d6e5db}
+.stats div+div{padding-left:14px;border-left:1px solid #ffffff55}
+.stats b{font-size:14px;color:white;font-weight:650;margin-right:3px}
+.caption{margin:21px 1px 11px}
+.caption span,.foot{font-size:12px;color:var(--muted)}
+h2{font-size:17px;letter-spacing:-.55px;font-weight:650}
+.card{border:1px solid #e1e6dd;border-radius:19px;padding:0 15px;background:white;box-shadow:0 2px 4px #153d321f}
+.row,.person{padding:15px 0;gap:10px;min-height:65px}
+.row+.row,.person+.person{border-top:1px solid #edf0ea}
+.symbol{background:#e5f3ed;color:#17695b;border-radius:12px;padding:8px;display:flex;align-items:center;justify-content:center}
+.row:nth-child(4) .symbol{color:#ab5425;background:#fdf0de}
+.copy{flex:1;min-width:0}
+.copy label,.person b{display:block;font-weight:620;letter-spacing:-.2px;font-size:14px}
+.hint,.person span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.switch{width:40px;height:24px;flex:none;position:relative;background:#a6b5b0;border-radius:22px}
+.switch:before{content:"";display:block;width:18px;height:18px;border-radius:100%;background:white;margin:3px;box-shadow:0 1px 3px #0002;transition:transform .15s}
+.switch[aria-checked=true]{background:#168171}
+.switch[aria-checked=true]:before{transform:translateX(16px)}
+.field{gap:5px;color:var(--muted);font-size:12px}
+.pill{border-radius:9px;background:#f2f6f3;padding:5px 7px;gap:3px;color:#395952;font-size:12px}
+input{width:31px;text-align:center;border:0;padding:0;background:none;font-size:14px;font-weight:650;appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input:disabled{opacity:.5}
+.foot{text-align:center;margin:15px auto 2px;line-height:1.5}
+.note,.empty{font-size:13px;color:var(--muted);line-height:1.6;padding:15px 2px}
+.secondary{border-radius:12px;background:#deeee6;color:#115e53;padding:12px 16px;width:100%}
+.empty{padding:23px 10px;text-align:center}
+select{padding:5px;background:#e6eee7;border-radius:8px;font-size:13px}
+.person button{overflow-wrap:anywhere;min-width:0;text-align:left;color:var(--green)}
+.person strong{font-size:18px}
+#erase{color:#a94c30;font-size:13px}
+#status{color:#ae4628;text-align:center}
+@media(max-width:365px){.card{padding:0 10px}.symbol{display:none}.row{gap:6px}.stats{font-size:11px;gap:7px}.stats div+div{padding-left:7px}.scene{padding:17px 14px}.open{padding:10px 12px}}
+@media(min-width:366px) and (max-width:410px){.row{gap:8px}.card{padding:0 12px}.copy label{font-size:13px}}
+@media(min-width:500px){.scene{padding:25px}.row{padding:18px 0}.copy label{font-size:15px}}

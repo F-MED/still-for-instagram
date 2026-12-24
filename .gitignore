@@ -1,0 +1,29 @@
+# Android signing material
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.pfx
+*-key.txt
+key.properties
+local.properties
+.env
+.env.*
+# Build products and test runs
+node_modules/
+build/
+dist/
+artifacts/
+*.apk
+*.aab
+*.idsig
+*.zip
+*.log
+*.class
+*.dex
+*.iml
+.gradle/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Still for Instagram",
+  "version": "1.0.0",
+  "description": "Set Reels limits, watch only incoming shares, get time reminders and review visible interactions on Instagram.",
+  "permissions": ["storage"],
+  "icons": {"16":"16.png","48":"48.png","128":"128.png"},
+  "action": {"default_popup":"index.html","default_title":"Still • Instagram controls"},
+  "options_page":"index.html",
+  "background":{"service_worker":"worker.js"},
+  "content_scripts":[{
+    "matches":["https://www.instagram.com/*","https://instagram.com/*"],
+    "run_at":"document_start","js":["page.js","content.js"]
+  }]
+}
