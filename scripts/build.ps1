@@ -1,7 +1,6 @@
 param(
   [string]$Sdk="$env:USERPROFILE\AppData\Local\Android\Sdk",
   [string]$Jdk="C:\Program Files\Android\Android Studio\jbr",
-  [string]$Web="$PSScriptRoot\..\extension",
   [string]$Destination="$PSScriptRoot\..\dist\Still.apk"
 )
 $ErrorActionPreference='Stop'
@@ -15,15 +14,12 @@ function Invoke-BuildTool([string]$tool, [string[]]$parameters){
   if($LASTEXITCODE -ne 0){throw "Failed $tool ($LASTEXITCODE)"}
 }
 New-Item -ItemType Directory -Path (Split-Path -Parent $Destination) -Force | Out-Null
-foreach($name in @('classes','dex','assets')){
+foreach($name in @('classes','dex')){
   New-Item -ItemType Directory -Path "$dir\$name" -Force | Out-Null
 }
-foreach($asset in @('index.html','style.css','128.png','coast.svg','core.js','page.js','panel.js')){
-  Copy-Item -LiteralPath "$Web\$asset" -Destination "$dir\assets\$asset" -Force
-}
 Invoke-BuildTool "$bt\aapt2.exe" @("compile","--dir","$source\res","-o","$dir\res.zip")
-Invoke-BuildTool "$bt\aapt2.exe" @("link","-o","$dir\base.apk","--manifest","$source\AndroidManifest.xml","-I",$platform,"-A","$dir\assets","$dir\res.zip")
-Invoke-BuildTool "$Jdk\bin\javac.exe" @("-encoding","UTF-8","-source","8","-target","8","-bootclasspath","$bt\core-lambda-stubs.jar;$platform","-d","$dir\classes","$source\MainActivity.java")
+Invoke-BuildTool "$bt\aapt2.exe" @("link","-o","$dir\base.apk","--manifest","$source\AndroidManifest.xml","-I",$platform,"$dir\res.zip")
+Invoke-BuildTool "$Jdk\bin\javac.exe" @("-encoding","UTF-8","-source","8","-target","8","-bootclasspath","$bt\core-lambda-stubs.jar;$platform","-d","$dir\classes","$source\FocusService.java","$source\MainActivity.java","$source\ReelScreen.java","$source\StillLimits.java","$source\Storage.java")
 Invoke-BuildTool "$Jdk\bin\jar.exe" @("cf","$dir\app.jar","-C","$dir\classes",".")
 Invoke-BuildTool $java @("-cp","$bt\lib\d8.jar","com.android.tools.r8.D8","--min-api","26","--lib",$platform,"--output","$dir\dex","$dir\app.jar")
 Invoke-BuildTool "$Jdk\bin\jar.exe" @("uf","$dir\base.apk","-C","$dir\dex","classes.dex")

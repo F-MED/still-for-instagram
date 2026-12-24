@@ -1,9 +1,13 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.still.focus" android:versionCode="1" android:versionName="1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.still.focus" android:versionCode="2" android:versionName="2.0.0">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
-  <uses-permission android:name="android.permission.INTERNET"/>
-  <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Still" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:supportsRtl="true">
-    <activity android:name=".MainActivity" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden" android:exported="true">
+  <queries><package android:name="com.instagram.android"/></queries>
+  <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Still" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <activity android:name=".MainActivity" android:windowSoftInputMode="adjustResize" android:exported="true" android:launchMode="singleTop">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
+    <service android:name=".FocusService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:label="Still • Instagram focus" android:exported="true">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/focus"/>
+    </service>
   </application>
 </manifest>
